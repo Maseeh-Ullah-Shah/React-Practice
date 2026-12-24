@@ -1,0 +1,12 @@
+import React, { useContext } from 'react'
+import { Auth } from '../context/AuthContext'
+import { Navigate, Outlet } from 'react-router';
+
+const PublicProtected = () => {
+  const {loggedInUser} = useContext(Auth);
+  
+  return loggedInUser ? <Navigate to={"/main"} replace /> : <Outlet />
+
+}
+
+export default PublicProtected
