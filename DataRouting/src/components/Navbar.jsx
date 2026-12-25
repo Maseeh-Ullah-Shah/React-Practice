@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useContext } from "react";
 import { NavLink } from "react-router";
 import {
   ShoppingBag,
@@ -10,9 +10,12 @@ import {
   LogIn,
   LogOut,
   Sun,
+  Moon,
 } from "lucide-react";
+import { Theme } from "../context/ThemeContext";
 
 const Navbar = () => {
+  const { theme, setTheme } = useContext(Theme);
   const navLinks = [
     { name: "Home", path: "/", icon: House },
     { name: "About", path: "/main/about", icon: Info },
@@ -21,8 +24,23 @@ const Navbar = () => {
     { name: "Products", path: "/main/products", icon: Package },
   ];
 
+  // Reusable styling for navigation links
+  const getNavLinkClasses = ({ isActive }) => {
+    return `flex items-center gap-4 rounded-xl px-4 py-3.5
+      text-base font-medium transition-all duration-300
+      ${
+        isActive
+          ? "bg-violet-600 text-white shadow-lg shadow-violet-600/20"
+          : isDark
+            ? "text-slate-300 hover:bg-white/10 hover:text-white"
+            : "text-slate-900 hover:bg-violet-50 hover:text-violet-700"
+      }`;
+  };
+
   return (
-    <aside className="sticky top-0 flex h-screen w-72 shrink-0 flex-col bg-[#080F29] px-5 py-6 text-white shadow-xl">
+    <aside
+      className={`sticky top-0 flex h-screen w-72 shrink-0 flex-col  px-5 py-6 shadow-xl ${theme === "dark" ? "bg-[#080F29] text-white" : "bg-white text-slate-900"}`}
+    >
       {/* Logo and Theme Icon */}
       <div className="flex items-center justify-between border-b border-slate-600 pb-6">
         <div className="flex items-center gap-3">
@@ -36,16 +54,25 @@ const Navbar = () => {
         </div>
 
         <button
+          onClick={() =>
+            setTheme((prev) => {
+              if (prev === "light") {
+                return "dark";
+              } else {
+                return "light";
+              }
+            })
+          }
           type="button"
           aria-label="Toggle theme"
           className="cursor-pointer rounded-xl bg-white/10 p-2.5 transition-all duration-300 hover:bg-white/20"
         >
-          <Sun size={22} />
+          {theme === "light" ? <Moon size={22} /> : <Sun size={22} />}
         </button>
       </div>
 
       {/* Navigation Links */}
-      <nav className="mt-6 flex flex-1 flex-col gap-2 overflow-y-auto">
+      <nav className="mt-6 flex flex-1 flex-col gap-2 overflow-y-auto ">
         {navLinks.map(({ name, path, icon: Icon }) => (
           <NavLink
             key={path}
@@ -75,12 +102,14 @@ const Navbar = () => {
           to="/login"
           className={({ isActive }) =>
             `flex items-center gap-4 rounded-xl px-4 py-3.5
-             text-base font-medium transition-all duration-300
-             ${
-               isActive
-                 ? "bg-violet-600 text-white"
-                 : "text-slate-300 hover:bg-white/10 hover:text-white"
-             }`
+     text-base font-medium transition-all duration-300
+     ${
+       isActive
+         ? "bg-violet-600  shadow-lg shadow-violet-600/20"
+         : theme === "dark"
+           ? "text-slate-300 hover:bg-white/10 hover:text-white"
+           : "text-slate-700 hover:text-slate-900"
+     }`
           }
         >
           <LogIn size={22} />

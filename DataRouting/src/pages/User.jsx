@@ -4,16 +4,18 @@ import { Users } from "lucide-react";
 import UserCard from "../components/UserCard";
 
 const User = () => {
-  const [users, setUsers] = useState([])
+  const [users, setUsers] = useState([]);
+  const [isLoading, setIsLoading] = useState(true)
   const getUsers = async () => {
     const response = await axios.get("https://fakestoreapi.com/users");
     console.log(response.data);
-    setUsers(response.data)
+    setIsLoading(false);
+    setUsers(response.data);
   };
-  useEffect(()=>{
-     getUsers();
-  },[])
-
+  useEffect(() => {
+    getUsers();
+  }, []);
+if(isLoading) return <h1 className="text-4xl">Loading users...</h1>
   return (
     <div className="w-full">
       {/* Page Header */}
