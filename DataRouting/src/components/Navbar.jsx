@@ -1,5 +1,5 @@
 import React, { useContext } from "react";
-import { NavLink } from "react-router";
+import { Navigate, NavLink } from "react-router";
 import {
   ShoppingBag,
   House,
@@ -13,11 +13,13 @@ import {
   Moon,
 } from "lucide-react";
 import { Theme } from "../context/ThemeContext";
+import { Auth } from "../context/AuthContext";
 
 const Navbar = () => {
+  const {loggedInUser} = useContext(Auth);
   const { theme, setTheme } = useContext(Theme);
   const navLinks = [
-    { name: "Home", path: "/", icon: House },
+    { name: "Home", path: "/main", icon: House },
     { name: "About", path: "/main/about", icon: Info },
     { name: "User", path: "/main/users", icon: User },
     { name: "Contact", path: "/main/contact", icon: Mail },
@@ -73,6 +75,7 @@ const Navbar = () => {
 
       {/* Navigation Links */}
       <nav className="mt-6 flex flex-1 flex-col gap-2 overflow-y-auto ">
+
         {navLinks.map(({ name, path, icon: Icon }) => (
           <NavLink
             key={path}
@@ -118,6 +121,10 @@ const Navbar = () => {
 
         {/* Logout */}
         <button
+          onClick={()=>{
+            localStorage.removeItem("loggedInUser");
+            return <Navigate to={"/"}/>
+          }}
           type="button"
           className="flex w-full cursor-pointer items-center gap-4 rounded-xl px-4 py-3.5 text-base font-medium text-red-400 transition-all duration-300 hover:bg-red-500/10 hover:text-red-300"
         >

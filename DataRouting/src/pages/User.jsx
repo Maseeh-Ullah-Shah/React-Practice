@@ -1,31 +1,24 @@
-import React, { useEffect, useState } from "react";
-import axios from "axios";
+import React, { useContext, useEffect, useState } from "react";
 import { Users } from "lucide-react";
 import UserCard from "../components/UserCard";
+import { Theme } from "../context/ThemeContext";
+import { axiosInstance } from "../config/axiosInstance";
+import { useUsers } from "../hooks/useUsers";
 
 const User = () => {
-  const [users, setUsers] = useState([]);
-  const [isLoading, setIsLoading] = useState(true)
-  const getUsers = async () => {
-    const response = await axios.get("https://fakestoreapi.com/users");
-    console.log(response.data);
-    setIsLoading(false);
-    setUsers(response.data);
-  };
-  useEffect(() => {
-    getUsers();
-  }, []);
+  const {theme} = useContext(Theme);
+  const {users,isLoading} = useUsers()
 if(isLoading) return <h1 className="text-4xl">Loading users...</h1>
   return (
     <div className="w-full">
       {/* Page Header */}
       <div className="mb-8 flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-800">
+          <h1 className={`text-3xl font-bold tracking-tight ${theme === "dark" ? "text-white":"text-slate-800"}`}>
             User Management
           </h1>
 
-          <p className="mt-2 text-sm text-slate-500">
+          <p className={`mt-2 text-sm text-slate-500 ${theme === "dark" ? "text-white":"text-slate-800"}`}>
             View and manage all registered users.
           </p>
         </div>

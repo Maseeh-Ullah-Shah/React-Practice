@@ -1,0 +1,6 @@
+Simple rule In any project You can follow this :
+- React components → PascalCase.jsx
+- Custom hooks → camelCase.js
+- Utility functions → camelCase.js
+- API configuration → camelCase.js
+- Folders → lowercase

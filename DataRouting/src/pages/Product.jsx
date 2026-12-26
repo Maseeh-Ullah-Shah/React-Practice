@@ -1,24 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { ShoppingCart, Star, Search, SlidersHorizontal } from "lucide-react";
-import axios from "axios";
 import ProductCard from "../components/ProductCard";
+import { axiosInstance } from "../config/axiosInstance";
+import { useProducts } from "../hooks/useProducts";
 
 const Product = () => {
-  const [isLoading, setIsLoading] = useState(true);
-  const [productsData, setProductsData] = useState([]);
-  const getAllPoducts = async () => {
-    try {
-      const response = await axios.get("https://fakestoreapi.com/products");
-      setProductsData(response.data);
-      setIsLoading(false)
-      console.log(response.data);
-    } catch (error) {
-      console.log("Error in api while getting all products", error);
-    }
-  };
-  useEffect(() => {
-    getAllPoducts();
-  }, []);
+ const {isLoading,products} = useProducts();
+
   if(isLoading) return <h1 className="text-4xl">Products Loading...</h1>
   return (
     <div className="min-h-screen bg-slate-50">
@@ -64,12 +52,12 @@ const Product = () => {
 
         {/* Product Count */}
         <p className="mb-5 text-sm text-slate-500">
-          Showing {productsData.length} products
+          Showing {products.length} products
         </p>
 
         {/* Products Grid */}
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
-          {productsData.map((product) => (
+          {products.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
