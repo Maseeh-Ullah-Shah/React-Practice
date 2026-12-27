@@ -1,42 +1,10 @@
-import React, { useContext } from "react";
 import { Mail, LockKeyhole, LogIn, ShoppingBag } from "lucide-react";
-import { data, NavLink, useNavigate } from "react-router";
-import { useForm } from "react-hook-form";
-import { Auth } from "../context/AuthContext";
-import { toast } from "react-toastify";
+import {NavLink } from "react-router";
+import { useAuth } from "../hooks/useAuth";
 
 const Login = () => {
-  const navigate = useNavigate();
+  const {register,errors,handleSubmit,loginForm} = useAuth();
 
-  const { loggedInUser, setLoggedInUser, registerUsers } = useContext(Auth);
-  const {
-    register,
-    reset,
-    handleSubmit,
-    formState: { errors },
-  } = useForm();
-  const formSubmit = (data) => {
-    const user = registerUsers.find(
-      (val) => val.email === data.email && val.password === data.password,
-    );
-    if (
-      data.email === loggedInUser.email &&
-      data.password === loggedInUser.password
-    ) {
-      localStorage.setItem("loggedInUser", JSON.stringify(data));
-      setLoggedInUser(data);
-      toast.success("User logged in successfully...");
-      navigate("/main");
-    } else if (user) {
-      localStorage.setItem("loggedInUser", JSON.stringify(data));
-      setLoggedInUser(data);
-      toast.success("User logged in successfully...");
-      navigate("/main"); 
-    } else {
-      toast.error("Invalid Email or Password");
-    }
-    reset();
-  };
   return (
     <div className="flex min-h-screen items-center justify-center bg-slate-100 px-4 py-10">
       <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-lg">
@@ -54,7 +22,7 @@ const Login = () => {
         </div>
 
         {/* Login Form */}
-        <form onSubmit={handleSubmit(formSubmit)} className="space-y-5">
+        <form onSubmit={handleSubmit(loginForm)} className="space-y-5">
           {/* Email Field */}
           <div>
             <label

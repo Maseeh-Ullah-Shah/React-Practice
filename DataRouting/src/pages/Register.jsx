@@ -1,42 +1,10 @@
-import React, { useContext } from "react";
-import { data, NavLink, useNavigate } from "react-router";
+
+import { data, NavLink } from "react-router";
 import { User, Mail, Lock, UserPlus } from "lucide-react";
-import { useForm } from "react-hook-form";
-import { Auth } from "../context/AuthContext";
-import { toast } from "react-toastify";
+import { useAuth } from "../hooks/useAuth";
 
 const Register = () => {
-  const navigate = useNavigate();
-  const { registerUsers, setRegisterUsers, setLoggedInUser, loggedInUser } =
-    useContext(Auth);
-  const {
-    register,
-    reset,
-    handleSubmit,
-    formState: { errors },
-  } = useForm();
-  const formSubmit = (data) => {
-    const user = registerUsers.find(
-      (val) => val.email === data.email && val.name === data.name,
-    );
-    if (!user) {
-      let arr = [...registerUsers, data];
-      localStorage.setItem("registerUsers", JSON.stringify(arr));
-      setRegisterUsers(arr);
-      localStorage.setItem("loggedInUser", JSON.stringify(data));
-      setLoggedInUser(data);
-      toast.success("User registered successfully.");
-      navigate("/main");
-    } else if (
-      user.email === loggedInUser.email &&
-      user.password === loggedInUser.password
-    ) {
-      navigate("/main");
-    } else {
-      toast.error("User already exist!Please Login");
-    }
-    reset();
-  };
+const {register,errors,registerForm,handleSubmit} = useAuth()
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
       {/* Form Header */}
@@ -55,7 +23,7 @@ const Register = () => {
 
       {/* Register Form */}
 
-      <form onSubmit={handleSubmit(formSubmit)} className="space-y-5">
+      <form onSubmit={handleSubmit(registerForm)} className="space-y-5">
         {/* Name Field */}
 
         <div>
