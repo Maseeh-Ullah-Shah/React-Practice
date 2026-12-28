@@ -1,0 +1,7 @@
+useCallback() : useCallback() React ka ek built-in hook hai jo function ke reference ko re-renders ke darmiyan cache (memoize) karta hai.
+->useCallback() JavaScript ko naya function create karne se nahi rokta. Ye sirf decide karta hai ke aapko previous function reference return karna hai ya naya.
+
+===> Zindagi bhar yaad rakhne wala concept : 
+- useMemo: Calculation ka result yaad rakho.
+- useCallback: Function ka reference yaad rakho.
+- React.memo: Unchanged props par component ka re-render skip karo.
